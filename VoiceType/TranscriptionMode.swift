@@ -13,10 +13,10 @@ enum TranscriptionMode: String, CaseIterable {
     case professional
     case friendly
     case funny
-    case custom
+    case personalized
 
     static var allCases: [TranscriptionMode] {
-        [.transcribe, .cleanup, .professional, .friendly, .funny, .custom]
+        [.transcribe, .cleanup, .professional, .friendly, .funny, .personalized]
     }
 
     var displayName: String {
@@ -26,7 +26,7 @@ enum TranscriptionMode: String, CaseIterable {
         case .professional: return "Professional"
         case .friendly: return "Friendly"
         case .funny: return "Funny"
-        case .custom: return "Custom"
+        case .personalized: return "Personalized"
         }
     }
 
@@ -42,16 +42,17 @@ enum TranscriptionMode: String, CaseIterable {
             return "You are a silent text rewriter. The user will give you transcribed speech. Rewrite it in a casual, warm, and approachable tone. Keep the original meaning. Output ONLY the rewritten text. Do NOT include any preamble, introduction, labels, or commentary such as 'Here's the rewritten text'. Just the text itself, nothing else."
         case .funny:
             return "You are a silent comedy rewriter. The user will give you transcribed speech. Rewrite it to be humorous and entertaining while preserving the core message. Output ONLY the rewritten text. Do NOT include any preamble, introduction, labels, or commentary such as 'Here's the rewritten text'. Just the text itself, nothing else."
-        case .custom:
-            let prompt = TranscriptionMode.customPrompt
-            return prompt.isEmpty ? nil : prompt
+        case .personalized:
+            let style = TranscriptionMode.personalizedStyle
+            guard !style.isEmpty else { return nil }
+            return "Here are examples of the user's writing style: '\(style)'. Take this transcript and clean it up so it sounds like them, not AI. Output ONLY the transformed text. Do NOT include any preamble, introduction, labels, or commentary. Just the text itself, nothing else."
         }
     }
 
-    private static let customPromptKey = "custom_persona_prompt"
+    private static let personalizedStyleKey = "personalized_style"
 
-    static var customPrompt: String {
-        get { UserDefaults.standard.string(forKey: customPromptKey) ?? "" }
-        set { UserDefaults.standard.set(newValue, forKey: customPromptKey) }
+    static var personalizedStyle: String {
+        get { UserDefaults.standard.string(forKey: personalizedStyleKey) ?? "" }
+        set { UserDefaults.standard.set(newValue, forKey: personalizedStyleKey) }
     }
 }

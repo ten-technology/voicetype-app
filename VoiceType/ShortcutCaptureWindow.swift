@@ -27,7 +27,7 @@ class ShortcutCaptureWindowController {
             backing: .buffered,
             defer: false
         )
-        panel.title = "Set Custom Shortcut"
+        panel.title = "Create Custom Shortcut"
         panel.isFloatingPanel = true
         panel.level = .floating
         panel.center()

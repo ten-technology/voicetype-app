@@ -23,7 +23,7 @@ class CustomPromptWindowController {
             backing: .buffered,
             defer: false
         )
-        panel.title = "Custom Persona"
+        panel.title = "Personalized Style"
         panel.isFloatingPanel = true
         panel.level = .floating
         panel.center()
@@ -40,15 +40,15 @@ class CustomPromptWindowController {
 }
 
 struct CustomPromptView: View {
-    @State private var promptText: String = TranscriptionMode.customPrompt
+    @State private var promptText: String = TranscriptionMode.personalizedStyle
     let onDismiss: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Custom Persona")
+            Text("Personalized Style")
                 .font(.headline)
 
-            Text("Describe how you want your transcriptions rewritten.")
+            Text("Type in examples of your writing style so transcriptions sound like you.")
                 .font(.caption)
                 .foregroundColor(.secondary)
 
@@ -65,7 +65,7 @@ struct CustomPromptView: View {
                 .keyboardShortcut(.cancelAction)
 
                 Button("Save") {
-                    TranscriptionMode.customPrompt = promptText
+                    TranscriptionMode.personalizedStyle = promptText
                     onDismiss()
                 }
                 .keyboardShortcut(.defaultAction)

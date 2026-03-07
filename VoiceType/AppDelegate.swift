@@ -29,7 +29,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
         if let button = statusItem?.button {
-            button.image = NSImage(systemSymbolName: "mic.circle", accessibilityDescription: "VoiceType")
+            let config = NSImage.SymbolConfiguration(pointSize: 16, weight: .medium)
+            button.image = NSImage(systemSymbolName: "mic.fill", accessibilityDescription: "VoiceType")?.withSymbolConfiguration(config)
             button.action = #selector(handleStatusBarClick)
             button.target = self
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -47,8 +48,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         voiceRecorder.$isRecording
             .receive(on: RunLoop.main)
             .sink { [weak self] isRecording in
-                let iconName = isRecording ? "mic.circle.fill" : "mic.circle"
-                self?.statusItem?.button?.image = NSImage(systemSymbolName: iconName, accessibilityDescription: "VoiceType")
+                let config = NSImage.SymbolConfiguration(pointSize: 16, weight: .medium)
+                let image = NSImage(systemSymbolName: "mic.fill", accessibilityDescription: "VoiceType")?.withSymbolConfiguration(config)
+                self?.statusItem?.button?.image = image
+                self?.statusItem?.button?.contentTintColor = isRecording ? .red : nil
 
                 if isRecording {
                     self?.cursorOverlay.showRecording()
@@ -139,7 +142,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(item)
         }
 
-        let editPersona = NSMenuItem(title: "Edit Custom Persona...", action: #selector(openCustomPrompt), keyEquivalent: "")
+        let editPersona = NSMenuItem(title: "Edit Personalized Style...", action: #selector(openCustomPrompt), keyEquivalent: "")
         editPersona.target = self
         menu.addItem(editPersona)
 
@@ -159,11 +162,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(item)
         }
 
-        let isCustomShortcut = !ShortcutConfig.presets.contains(shortcutManager.current)
-        let customItem = NSMenuItem(title: "Custom...", action: #selector(openShortcutCapture), keyEquivalent: "")
-        customItem.target = self
-        customItem.state = isCustomShortcut ? .on : .off
-        menu.addItem(customItem)
+        // Show saved custom shortcuts
+        let savedCustom = shortcutManager.savedCustomShortcuts
+        if !savedCustom.isEmpty {
+            menu.addItem(NSMenuItem.separator())
+            for shortcut in savedCustom {
+                let item = NSMenuItem(title: shortcut.displayString, action: #selector(selectShortcut(_:)), keyEquivalent: "")
+                item.target = self
+                item.representedObject = shortcut
+                item.state = (shortcutManager.current == shortcut) ? .on : .off
+                menu.addItem(item)
+            }
+        }
+
+        menu.addItem(NSMenuItem.separator())
+        let createCustomItem = NSMenuItem(title: "Create Custom...", action: #selector(openShortcutCapture), keyEquivalent: "")
+        createCustomItem.target = self
+        menu.addItem(createCustomItem)
 
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
