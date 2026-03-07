@@ -85,11 +85,12 @@ struct ShortcutConfig: Equatable {
 
 class ShortcutManager: ObservableObject {
     @Published var current: ShortcutConfig
-    @Published var savedCustomShortcuts: [ShortcutConfig] = []
+    @Published var customShortcut: ShortcutConfig?
 
     private static let keyCodeKey = "shortcut_keyCode"
     private static let modifierFlagsKey = "shortcut_modifierFlags"
-    private static let savedCustomKey = "saved_custom_shortcuts"
+    private static let customKeyCodeKey = "custom_shortcut_keyCode"
+    private static let customModifierFlagsKey = "custom_shortcut_modifierFlags"
 
     init() {
         if let storedKeyCode = UserDefaults.standard.object(forKey: ShortcutManager.keyCodeKey) as? UInt16,
@@ -98,32 +99,24 @@ class ShortcutManager: ObservableObject {
         } else {
             current = .default
         }
-        savedCustomShortcuts = ShortcutManager.loadSavedCustomShortcuts()
+
+        if let customKeyCode = UserDefaults.standard.object(forKey: ShortcutManager.customKeyCodeKey) as? UInt16,
+           let customFlags = UserDefaults.standard.object(forKey: ShortcutManager.customModifierFlagsKey) as? UInt {
+            customShortcut = ShortcutConfig(keyCode: customKeyCode, modifierFlags: NSEvent.ModifierFlags(rawValue: customFlags))
+        }
     }
 
     func update(_ config: ShortcutConfig) {
         current = config
         UserDefaults.standard.set(config.keyCode, forKey: ShortcutManager.keyCodeKey)
         UserDefaults.standard.set(config.modifierFlags.rawValue, forKey: ShortcutManager.modifierFlagsKey)
-
-        // Save custom shortcuts that aren't presets
-        if !ShortcutConfig.presets.contains(config) && !savedCustomShortcuts.contains(config) {
-            savedCustomShortcuts.append(config)
-            ShortcutManager.saveSavedCustomShortcuts(savedCustomShortcuts)
-        }
     }
 
-    private static func loadSavedCustomShortcuts() -> [ShortcutConfig] {
-        guard let data = UserDefaults.standard.array(forKey: savedCustomKey) as? [[String: UInt]] else { return [] }
-        return data.compactMap { dict in
-            guard let keyCode = dict["keyCode"], let flags = dict["flags"] else { return nil }
-            return ShortcutConfig(keyCode: UInt16(keyCode), modifierFlags: NSEvent.ModifierFlags(rawValue: flags))
-        }
-    }
-
-    private static func saveSavedCustomShortcuts(_ shortcuts: [ShortcutConfig]) {
-        let data = shortcuts.map { ["keyCode": UInt($0.keyCode), "flags": $0.modifierFlags.rawValue] }
-        UserDefaults.standard.set(data, forKey: savedCustomKey)
+    func updateCustomShortcut(_ config: ShortcutConfig) {
+        customShortcut = config
+        UserDefaults.standard.set(config.keyCode, forKey: ShortcutManager.customKeyCodeKey)
+        UserDefaults.standard.set(config.modifierFlags.rawValue, forKey: ShortcutManager.customModifierFlagsKey)
+        update(config)
     }
 
     func matches(_ event: NSEvent) -> Bool {

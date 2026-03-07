@@ -27,13 +27,13 @@ class ShortcutCaptureWindowController {
             backing: .buffered,
             defer: false
         )
-        panel.title = "Create Custom Shortcut"
+        panel.title = "Edit Custom Shortcut"
         panel.isFloatingPanel = true
         panel.level = .floating
         panel.center()
 
         let view = ShortcutCaptureView(model: model, onSave: { [weak self] config in
-            shortcutManager.update(config)
+            shortcutManager.updateCustomShortcut(config)
             panel.close()
             self?.removeMonitor()
         }, onCancel: { [weak self] in

@@ -162,23 +162,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(item)
         }
 
-        // Show saved custom shortcuts
-        let savedCustom = shortcutManager.savedCustomShortcuts
-        if !savedCustom.isEmpty {
-            menu.addItem(NSMenuItem.separator())
-            for shortcut in savedCustom {
-                let item = NSMenuItem(title: shortcut.displayString, action: #selector(selectShortcut(_:)), keyEquivalent: "")
-                item.target = self
-                item.representedObject = shortcut
-                item.state = (shortcutManager.current == shortcut) ? .on : .off
-                menu.addItem(item)
-            }
+        // Custom shortcut slot
+        if let custom = shortcutManager.customShortcut {
+            let item = NSMenuItem(title: custom.displayString, action: #selector(selectShortcut(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = custom
+            item.state = (shortcutManager.current == custom) ? .on : .off
+            menu.addItem(item)
+        } else {
+            let placeholder = NSMenuItem(title: "Custom", action: nil, keyEquivalent: "")
+            placeholder.isEnabled = false
+            menu.addItem(placeholder)
         }
 
-        menu.addItem(NSMenuItem.separator())
-        let createCustomItem = NSMenuItem(title: "Create Custom...", action: #selector(openShortcutCapture), keyEquivalent: "")
-        createCustomItem.target = self
-        menu.addItem(createCustomItem)
+        let editCustom = NSMenuItem(title: "Edit Custom Shortcut...", action: #selector(openShortcutCapture), keyEquivalent: "")
+        editCustom.target = self
+        menu.addItem(editCustom)
 
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
