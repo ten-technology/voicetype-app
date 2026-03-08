@@ -1,125 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fish Weight Estimator App</title>
-    <meta name="description" content="Estimate the weight of your fish with our easy-to-use app!">
+    <title>VoiceType - Speak. Transcribe. Done.</title>
+    <meta name="description" content="VoiceType is a macOS menu bar app that transcribes your voice and pastes it anywhere — instantly, privately, and entirely on-device.">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 min-h-screen flex flex-col">
-    <nav class="bg-blue-600 text-white p-4 sticky top-0 z-50 shadow-md">
+
+    <nav class="text-white p-4 sticky top-0 z-50 shadow-md" style="background-color: #2054AA;">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center">
-            <a href="index.html" class="text-xl font-bold hover:text-blue-200 transition duration-300 mb-2 sm:mb-0">Fish Weight Estimator</a>
+            <a href="index.html" class="text-xl font-bold hover:opacity-80 transition duration-300 mb-2 sm:mb-0">VoiceType</a>
             <div class="space-x-4 sm:space-x-6 text-sm sm:text-base">
-                <a href="formulas.html" class="hover:text-blue-200 transition duration-300">Weight Formulas</a>
-                <a href="privacy-policy.html" class="hover:text-blue-200 transition duration-300">Privacy Policy</a>
-                <a href="terms-of-use.html" class="hover:text-blue-200 transition duration-300">Terms of Use</a>
+                <a href="privacy-policy.html" class="hover:opacity-80 transition duration-300">Privacy Policy</a>
+                <a href="terms-of-use.html" class="hover:opacity-80 transition duration-300">Terms of Use</a>
             </div>
         </div>
     </nav>
 
-    <header class="bg-blue-700 text-white py-8 sm:py-16 px-4">
+    <header class="text-white py-14 sm:py-24 px-4" style="background-color: #1a4490;">
         <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4">Fish Weight Estimator App</h1>
-            <p class="text-lg sm:text-xl text-blue-100">Your ultimate tool to estimate fish weight accurately and easily.</p>
+            <h1 class="text-4xl sm:text-6xl font-bold mb-4 tracking-tight">VoiceType</h1>
+            <p class="text-xl sm:text-2xl opacity-90 font-medium mb-3">Speak. Transcribe. Done.</p>
+            <p class="text-base sm:text-lg opacity-70 max-w-xl mx-auto">A macOS menu bar utility that turns your voice into text and pastes it exactly where your cursor is — in any app.</p>
         </div>
     </header>
 
-    <main class="flex-grow container mx-auto px-4 py-6 sm:py-8">
-        <section class="bg-white rounded-lg shadow-lg p-6 sm:p-8 mb-6 sm:mb-8 max-w-2xl mx-auto text-center">
-            <h2 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-blue-800">Why Use This App?</h2>
-            <p class="mb-3 sm:mb-4 text-gray-700">Estimate the weight of your fish by simply typing its length, girth, and type.</p>
-            <p class="mb-5 sm:mb-6 text-gray-700">Quick, easy to use, and optimized for most fish species!</p>
-            <a href="https://apps.apple.com/us/app/fish-weight-estimator-app/id6742200055" 
-               class="inline-block bg-blue-600 text-white px-6 sm:px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-300 text-sm sm:text-base w-full sm:w-auto">
-                Download on the App Store
+    <main class="flex-grow container mx-auto px-4 py-8 sm:py-12">
+
+        <!-- CTA -->
+        <section class="bg-white rounded-lg shadow-lg p-6 sm:p-8 mb-8 max-w-xl mx-auto text-center">
+            <h2 class="text-xl sm:text-2xl font-bold mb-2 text-gray-800">Available on macOS</h2>
+            <p class="mb-6 text-gray-500 text-sm sm:text-base">One-time purchase · $0.99 &nbsp;·&nbsp; No sign-up. No account. Just download and go.</p>
+            <a href="#"
+               class="inline-block text-white px-8 py-3 rounded-lg transition duration-300 text-sm sm:text-base font-semibold hover:opacity-90"
+               style="background-color: #2054AA;">
+                Download on the Mac App Store
             </a>
         </section>
 
+        <!-- Privacy badges -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+            <div class="bg-white rounded-lg shadow p-5 text-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3" style="background-color: #e8eef8;">
+                    <svg class="w-5 h-5" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">Zero Data Collection</h3>
+                <p class="text-sm text-gray-500">We collect nothing — no analytics, no telemetry, no audio, no logs.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-5 text-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3" style="background-color: #e8eef8;">
+                    <svg class="w-5 h-5" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M15.536 8.464a5 5 0 010 7.072M6.343 17.657a9 9 0 010-12.728M9.172 15.536a5 5 0 010-7.072M12 12h.01"></path>
+                    </svg>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">No Internet Required</h3>
+                <p class="text-sm text-gray-500">All transcription and AI processing run entirely on your Mac.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-5 text-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-3" style="background-color: #e8eef8;">
+                    <svg class="w-5 h-5" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">No Account Needed</h3>
+                <p class="text-sm text-gray-500">No sign-up, no email, no subscription. Just the app.</p>
+            </div>
+        </section>
+
+        <!-- Features + How it works -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
             <div class="bg-white rounded-lg shadow-lg p-5 sm:p-6">
-                <h2 class="text-lg sm:text-xl font-bold mb-4 text-blue-800">Key Features</h2>
-                <ul class="space-y-3 text-gray-700 text-sm sm:text-base">
-                    <li class="flex items-center">
-                        <svg class="w-5 h-5 text-blue-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                <h2 class="text-lg sm:text-xl font-bold mb-4 text-gray-800">Features</h2>
+                <ul class="space-y-3 text-gray-600 text-sm sm:text-base">
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                         </svg>
-                        <span>User-friendly input method</span>
+                        <span>Instant voice-to-text transcription from your menu bar</span>
                     </li>
-                    <li class="flex items-center">
-                        <svg class="w-5 h-5 text-blue-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                         </svg>
-                        <span>Multiple fish species support</span>
+                        <span>Smart Transcribe modes — clean-up, professional, friendly, funny, or personalized with your own voice</span>
                     </li>
-                    <li class="flex items-center">
-                        <svg class="w-5 h-5 text-blue-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                         </svg>
-                        <span>Instant weight calculations</span>
+                        <span>Text pasted directly at your cursor in any app</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Powered by WhisperKit + Apple Intelligence, fully on-device</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="#2054AA" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Lightweight menu bar utility — always there, never in the way</span>
                     </li>
                 </ul>
             </div>
 
             <div class="bg-white rounded-lg shadow-lg p-5 sm:p-6">
-                <h2 class="text-lg sm:text-xl font-bold mb-4 text-blue-800">How It Works</h2>
-                <ol class="space-y-3 text-gray-700 text-sm sm:text-base">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 text-gray-800">How It Works</h2>
+                <ol class="space-y-4 text-gray-600 text-sm sm:text-base">
                     <li class="flex items-start">
-                        <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-1 flex-shrink-0">1</span>
-                        <span>Measure your fish's length</span>
+                        <span class="text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 text-xs font-bold" style="background-color: #2054AA;">1</span>
+                        <span>Click the VoiceType icon in your menu bar and record your voice</span>
                     </li>
                     <li class="flex items-start">
-                        <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-1 flex-shrink-0">2</span>
-                        <span>Measure the girth (circumference)</span>
+                        <span class="text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 text-xs font-bold" style="background-color: #2054AA;">2</span>
+                        <span>WhisperKit transcribes your audio on-device in seconds</span>
                     </li>
                     <li class="flex items-start">
-                        <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-2 mt-1 flex-shrink-0">3</span>
-                        <span>Select fish species and get instant results!</span>
+                        <span class="text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 text-xs font-bold" style="background-color: #2054AA;">3</span>
+                        <span>Optionally, a Smart Transcribe mode refines the text using Apple's on-device AI</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 text-xs font-bold" style="background-color: #2054AA;">4</span>
+                        <span>The final text is pasted at your cursor — wherever you need it</span>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <section class="mt-6 sm:mt-8 text-center">
-            <a href="formulas.html" 
-               class="inline-block bg-blue-100 text-blue-800 px-4 sm:px-6 py-3 rounded-lg hover:bg-blue-200 transition duration-300 text-sm sm:text-base w-full sm:w-auto">
-                View Weight Calculation Formulas →
-            </a>
-        </section>
     </main>
 
-    <footer class="bg-blue-800 text-white py-6 sm:py-8 mt-8 sm:mt-12">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center text-sm sm:text-base">
-                <p>&copy; 2025 Fish Weight Estimator App. All Rights Reserved.</p>
+    <footer class="text-white py-6 sm:py-8 mt-8 sm:mt-12" style="background-color: #163672;">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+            <p class="opacity-80">&copy; 2026 Ten Technology Solutions. All Rights Reserved.</p>
+            <div class="mt-2 space-x-4 opacity-70">
+                <a href="privacy-policy.html" class="hover:opacity-100 hover:underline transition">Privacy Policy</a>
+                <a href="terms-of-use.html" class="hover:opacity-100 hover:underline transition">Terms of Use</a>
             </div>
         </div>
     </footer>
-<script>window.parent.postMessage({ action: "ready" }, "*"); 
- 
-window.console = new Proxy(console, {
-  get(target, prop) {
-    if (['log', 'warn', 'error'].includes(prop)) {
-      return new Proxy(target[prop], {
-        apply(fn, thisArg, args) {
-          fn.apply(thisArg, args);
-          window.parent.postMessage({ action: 'console', 
-            type: prop, 
-            args: args.map((arg) => {
-              try {
-                return JSON.stringify(arg).replace(/^["']|["']$/g, '');
-              } catch (e) {
-                return arg;
-              }
-            }) 
-          }, '*');
-        }
-      });
-    }
-    return target[prop];
-  }
-});
-</script></body>
+
+</body>
 </html>
