@@ -26,27 +26,31 @@
       "size" : "128x128"
     },
     {
+      "filename" : "256 1.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "128x128"
     },
     {
+      "filename" : "256.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "256x256"
     },
     {
+      "filename" : "Frame 60.5 1.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "256x256"
     },
     {
+      "filename" : "Frame 60.5.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "512x512"
     },
     {
-      "filename" : "Gemini_Generated_Image_r28frzr28frzr28f.png",
+      "filename" : "Frame 6.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "512x512"

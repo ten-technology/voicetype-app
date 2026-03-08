@@ -8,6 +8,7 @@
 import Cocoa
 import SwiftUI
 import Combine
+import StoreKit
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     var statusItem: NSStatusItem?
@@ -86,7 +87,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @discardableResult
     private func handleKeyEvent(_ event: NSEvent) -> Bool {
-        guard shortcutManager.matches(event) else {
+        guard !event.isARepeat, shortcutManager.matches(event) else {
             return false
         }
 
@@ -179,6 +180,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         editCustom.target = self
         menu.addItem(editCustom)
 
+        // TODO: Uncomment once app is published to the App Store and replace YOUR_APP_ID
+        // menu.addItem(NSMenuItem.separator())
+        // let reviewItem = NSMenuItem(title: "Add Review...", action: #selector(requestAppReview), keyEquivalent: "")
+        // reviewItem.target = self
+        // menu.addItem(reviewItem)
+
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
         statusItem?.menu = nil
@@ -202,4 +209,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func openShortcutCapture() {
         shortcutCaptureController.show(shortcutManager: shortcutManager)
     }
+
+    // TODO: Uncomment once app is published to the App Store and replace YOUR_APP_ID
+    // @objc private func requestAppReview() {
+    //     guard let writeReviewURL = URL(string: "https://apps.apple.com/app/idYOUR_APP_ID?action=write-review") else { return }
+    //     NSWorkspace.shared.open(writeReviewURL)
+    // }
 }
