@@ -74,6 +74,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &cancellables)
 
         // Register global shortcut
+        registerEventMonitors()
+
+        // Re-register monitors after system wake (they can be dropped during sleep)
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(systemDidWake),
+            name: NSWorkspace.didWakeNotification,
+            object: nil
+        )
+    }
+
+    private func registerEventMonitors() {
+        if let globalMonitor = globalMonitor { NSEvent.removeMonitor(globalMonitor) }
+        if let localMonitor = localMonitor { NSEvent.removeMonitor(localMonitor) }
+
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
             self?.handleKeyEvent(event)
         }
@@ -83,6 +98,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
             return event
         }
+    }
+
+    @objc private func systemDidWake() {
+        registerEventMonitors()
     }
 
     @discardableResult
@@ -186,9 +205,27 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // reviewItem.target = self
         // menu.addItem(reviewItem)
 
+        menu.addItem(NSMenuItem.separator())
+
+        let restartItem = NSMenuItem(title: "Restart VoiceType", action: #selector(restartApp), keyEquivalent: "r")
+        restartItem.target = self
+        menu.addItem(restartItem)
+
+        let quitItem = NSMenuItem(title: "Quit VoiceType", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(quitItem)
+
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
         statusItem?.menu = nil
+    }
+
+    @objc private func restartApp() {
+        let url = Bundle.main.bundleURL
+        let task = Process()
+        task.launchPath = "/usr/bin/open"
+        task.arguments = [url.path]
+        task.launch()
+        NSApp.terminate(nil)
     }
 
     @objc private func selectMode(_ sender: NSMenuItem) {
